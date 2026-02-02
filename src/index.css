@@ -1,0 +1,79 @@
+/* إعادة ضبط بسيطة */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* html + body + root يأخذون كامل الصفحة */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* خلفية الصفحة + الخط */
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  background-color: #F5F9FE; /* نفس لون الخلفية الذي طلبته */
+  color: #000;
+}
+
+/* الجسم */
+body {
+  background-color: #F5F9FE;
+}
+
+/* الجذر يأخذ عرض الشاشة بالكامل بدون max-width افتراضي */
+#root {
+  width: 100%;
+}
+
+/* زر رئيسي بتدرّج بين #ED3B91 و #7132FF */
+.primary-button {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background-image: linear-gradient(135deg, #ed3b91, #7132ff);
+  box-shadow: 0 10px 25px rgba(113, 50, 255, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(113, 50, 255, 0.4);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 8px 18px rgba(113, 50, 255, 0.25);
+}
+
+.primary-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* عجلة تحميل بألوان متناسقة */
+.spinner {
+  width: 52px;
+  height: 52px;
+  border: 4px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ed3b91;
+  border-right-color: #7132ff;
+  border-radius: 9999px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
